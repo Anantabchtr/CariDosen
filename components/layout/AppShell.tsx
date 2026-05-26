@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
@@ -37,8 +38,9 @@ export function AppShell({ children, rightRail }: AppShellProps) {
         </div>
       </div>
       <MobileBottomNav />
-      <footer className="fixed inset-x-0 bottom-[76px] z-40 mx-auto w-fit rounded-full border border-border bg-white/95 px-4 py-2 text-center text-[11px] font-medium text-gray-500 shadow-sm backdrop-blur lg:bottom-4 lg:left-[280px]">
-        Prototype menggunakan data dummy. Tidak merepresentasikan dosen atau mahasiswa nyata.
+      <footer className="fixed inset-x-0 bottom-[76px] z-40 mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-white/95 px-3 py-2 text-center text-[11px] font-medium text-gray-500 shadow-sm backdrop-blur lg:bottom-4 lg:left-[280px]">
+        <LogoMark size={32} />
+        <span>Prototype menggunakan data dummy. Tidak merepresentasikan dosen atau mahasiswa nyata.</span>
       </footer>
     </div>
   );

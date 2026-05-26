@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, GraduationCap, Home, PenLine, ShieldCheck, UserRound } from "lucide-react";
+import { GraduationCap, Home, PenLine, ShieldCheck, UserRound } from "lucide-react";
+import { LogoHorizontal } from "@/components/brand/LogoHorizontal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -18,14 +19,8 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] border-r border-border bg-white/92 px-5 py-6 backdrop-blur lg:flex lg:flex-col">
-      <Link href="/" className="flex items-center gap-3" aria-label="Kembali ke landing page CariDosen">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-royal text-white shadow-soft">
-          <BookOpenText className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <div>
-          <p className="text-lg font-bold text-gray-950">CariDosen</p>
-          <p className="text-xs font-medium text-gray-500">Academic experience</p>
-        </div>
+      <Link href="/" className="flex items-center" aria-label="Kembali ke landing page CariDosen">
+        <LogoHorizontal height={40} priority />
       </Link>
 
       <nav className="mt-8 space-y-2" aria-label="Navigasi utama">

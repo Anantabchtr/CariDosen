@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  BookOpenText,
   CheckCircle2,
   GraduationCap,
   MessageCircle,
@@ -13,6 +12,8 @@ import {
   Sparkles,
   UsersRound
 } from "lucide-react";
+import { BrandHeader } from "@/components/brand/BrandHeader";
+import { LogoHorizontal } from "@/components/brand/LogoHorizontal";
 import { Button } from "@/components/ui/button";
 import { BadgePill } from "@/components/ui-custom/BadgePill";
 import { CTAButton } from "@/components/ui-custom/CTAButton";
@@ -49,15 +50,7 @@ export default function LandingPage() {
     <main className="min-h-screen overflow-hidden bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-white/88 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3" aria-label="CariDosen">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white">
-              <BookOpenText className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="text-lg font-bold text-gray-950">CariDosen</p>
-              <p className="hidden text-xs text-gray-500 sm:block">Platform pengalaman akademik mahasiswa</p>
-            </div>
-          </Link>
+          <BrandHeader logoHeight={36} priority />
           <nav className="hidden items-center gap-2 md:flex" aria-label="Landing navigation">
             <Link href="#features" className="rounded-full px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100">
               Fitur
@@ -253,8 +246,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="px-4 py-8 text-center text-xs font-medium text-gray-500">
-        Prototype menggunakan data dummy. Tidak merepresentasikan dosen atau mahasiswa nyata.
+      <footer className="px-4 py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border pt-6 text-center text-xs font-medium text-gray-500 sm:flex-row sm:text-left">
+          <LogoHorizontal height={32} />
+          <p>Prototype menggunakan data dummy. Tidak merepresentasikan dosen atau mahasiswa nyata.</p>
+        </div>
       </footer>
     </main>
   );
